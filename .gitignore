@@ -1,0 +1,22 @@
+# Секреты и конфигурации
+.env
+infra/.env
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Виртуальное окружение
+venv/
+.venv/
+
+# Локальная база данных и логи
+*.db
+*.sqlite3
+logs/
+
+# Frontend (Node modules & сборка)
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,49 @@
+lunaris_vpn/
+├── backend/                     # Ядро системы (Python: FastAPI + Aiogram 3)
+│   ├── app/
+│   │   ├── api/                 # REST API (для Mini App и Webhooks)
+│   │   │   ├── endpoints/       # Роуты (покупки, получение статуса, вебхуки Kaspi/Stars)
+│   │   │   └── dependencies.py  # Инъекции зависимостей (сессии БД, проверка токенов TMA)
+│   │   │
+│   │   ├── bot/                 # Telegram Bot (Aiogram)
+│   │   │   ├── handlers/        # Обработчики команд (/start, инлайны)
+│   │   │   ├── keyboards/       # Сборка UI кнопок бота (Reply/Inline)
+│   │   │   └── middlewares/     # Проверка юзера в БД, Anti-flood, проверка подписки
+│   │   │
+│   │   ├── core/                # Конфигурация и ядро
+│   │   │   ├── config.py        # Чтение .env (Pydantic BaseSettings)
+│   │   │   └── security.py      # Валидация initData от Telegram (безопасность TMA)
+│   │   │
+│   │   ├── db/                  # База данных (PostgreSQL)
+│   │   │   ├── models/          # ORM модели (Users, Subscriptions, Payments)
+│   │   │   └── migrations/      # Alembic миграции
+│   │   │
+│   │   ├── services/            # Бизнес-логика (Сервисный слой)
+│   │   │   ├── hiddify.py       # Клиент API Hiddify (генерация конфигов, лимиты)
+│   │   │   ├── payments.py      # Логика проведения оплат (Kaspi, Telegram Stars)
+│   │   │   └── vpn.py           # Логика выдачи подписок и проверки лимитов
+│   │   │
+│   │   └── main.py              # Точка входа (запуск FastAPI + Aiogram)
+│   │
+│   ├── requirements.txt         # Зависимости Backend
+│   └── Dockerfile               # Контейнеризация Backend
+│
+├── frontend/                    # Telegram Mini App (Vue 3 + Tailwind CSS)
+│   ├── src/
+│   │   ├── assets/              # Иконки, шрифты (Apple-style), стили Tailwind
+│   │   ├── components/          # Переиспользуемые UI элементы (PremiumButton, ProgressRing, QRModal)
+│   │   ├── views/               # Экраны (Dashboard, Plans, Settings)
+│   │   ├── stores/              # Pinia (управление состоянием юзера и подписки)
+│   │   ├── api/                 # Axios-клиент для связи с нашим Backend API
+│   │   ├── utils/               # Хелперы (парсинг Telegram initData, форматирование дат)
+│   │   └── App.vue              # Главный компонент
+│   │
+│   ├── package.json
+│   ├── tailwind.config.js       # Настройка цветов, градиентов и блюра (Glassmorphism)
+│   └── Dockerfile               # Контейнеризация Frontend (Nginx)
+│
+├── infra/                       # Инфраструктура
+│   ├── docker-compose.yml       # Оркестрация (Backend, Frontend, PostgreSQL, Redis)
+│   └── .env.example             # Шаблон переменных окружения
+│
+└── README.md                    # Документация по запуску
