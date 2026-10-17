@@ -1,4 +1,4 @@
-# 🌙 Lunaris VPN — Full-Stack Telegram Mini App & Bot Infrastructure
+# 🌙 Lunaris VPN — Full-Stack Telegram Bot
 
 A production-ready, full-stack ecosystem designed to manage and deliver VPN subscriptions through a **Telegram Mini App (TMA)** and **Telegram Bot**. Built with a sleek Apple-style glassmorphism UI, **FastAPI** backend, **Aiogram 3**, and **Hiddify Manager API** integration.
 
